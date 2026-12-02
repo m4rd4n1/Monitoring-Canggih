@@ -1,0 +1,6 @@
+# Dependensi opsional Monitoring Canggih
+# Aplikasi tetap dapat berjalan tanpa paket ini, tetapi fitur terkait nonaktif.
+Pillow>=9.0          # Tampilan foto (JPG/PNG/WebP)
+opencv-python>=4.5   # Pemutaran video di panel media
+reportlab>=3.6       # Ekspor laporan rekap ke PDF
+pyinstaller>=5.0     # Hanya untuk build EXE (build.bat)
