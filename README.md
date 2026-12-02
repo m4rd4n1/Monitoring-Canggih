@@ -1,98 +1,156 @@
-<img width="1919" height="1031" alt="image" src="https://github.com/user-attachments/assets/2bd9de77-4ec2-40ae-ac09-ae77be77a314" />
-<img width="1019" height="607" alt="image" src="https://github.com/user-attachments/assets/971b6488-bec6-4f88-b0e7-cf35ea062144" />
+<div align="center">
 
 # 🖥️ Monitoring Canggih
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
-![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)
+**Aplikasi monitoring jaringan & perangkat real-time berbasis Python + Tkinter**
 
-**Monitoring Canggih** adalah aplikasi desktop berbasis Python & Tkinter yang dirancang untuk memantau status jaringan (Ping) host/perangkat secara real-time. Aplikasi ini dilengkapi dengan notifikasi suara/alarm, pelaporan rekap offline harian, widget cuaca, jadwal sholat, hingga integrasi pemutar media.
+![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)
+![Version](https://img.shields.io/badge/Version-5.0-0ea5e9.svg)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-0078D6.svg)
+
+</div>
+
+Monitoring Canggih memantau status **UP/DOWN**, latency, TTL, dan ketersediaan host/perangkat jaringan secara real-time. Dilengkapi alarm suara, notifikasi desktop, grafik latency, rekap gangguan harian, ekspor PDF/CSV, jadwal sholat, cuaca, doa harian, hingga pemutar media.
+
+> Versi 5.0 adalah upgrade besar: tampilan dashboard modern, arsitektur modular, monitoring lebih akurat, statistik uptime, dan banyak fitur baru.
 
 ---
 
 ## ✨ Fitur Utama
 
-- **Real-time Host Ping Monitoring**: Memantau status jaringan (*UP* / *DOWN*), *Latency* (ms), dan *TTL* secara presisi.
-- **Alarm & Notifikasi Suara**:
-  - Mengeluarkan bunyi alarm beep dan *Voice Speech* ("Mati") saat host mengalami *DOWN*.
-  - Opsi *Mute* / *Stop Alarm* dan durasi alarm yang dapat diatur.
-- **Rekap Data Offline Harian**:
-  - Menyimpan log riwayat perangkat yang mengalami gangguan beserta durasi perbaikannya.
-  - Sisi kanan jendela rekap dilengkapi **Panel Rincian Status Offline** yang menampilkan detail perangkat *DOWN* secara *real-time*.
-  - Filter pencarian berdasarkan **Tanggal** dan **Group/Kategori**.
-  - Ekspor laporan rekap ke format **PDF** dan **CSV**.
-- **Aksi Cepat Remote**:
-  - Direct Remote Desktop (RDP - `mstsc`).
-  - Direct Open Explorer / Mapping IP (`\\IP`).
-  - Direct Open Web Browser (`http://IP`).
-- **Dashboard & Widget Interaktif**:
-  - Jam digital real-time beserta indikator waktu.
-  - Widget perkiraan cuaca lokal (*API Integration*).
-  - Jadwal sholat harian otomatis disesuaikan (*API Integration*).
-  - Display foto/video samping dan panel Doa Harian.
-  - Running text / Teks berjalan (*Marquee*) untuk catatan/kata-kata hari ini.
-- **Kustomisasi & Keamanan**:
-  - Dukungan **Tema Terang (Light Mode)** dan **Tema Gelap (Dark Mode)**.
-  - Fitur **Backup & Restore** data konfigurasi (*JSON*).
-  - Enkripsi sederhana untuk penyimpanan password kredensial remote.
+### Monitoring & Diagnostik
+- **Ping real-time** dengan interval, timeout, dan retry yang dapat diatur.
+- Status **UP / DOWN / CEK**, latency (ms), TTL, serta deteksi *packet loss*.
+- **Uptime 24 jam** per host dan rata-rata seluruh jaringan.
+- **Grafik latency** 60 pemeriksaan terakhir, statistik min/rata-rata/maks, dan packet loss.
+- Riwayat aktivitas **DOWN/UP** pada panel Aktivitas.
+- Pencarian host, filter group, filter status, dan **sorting** dengan klik header kolom.
+- Checkbox multi-host untuk aksi massal (hapus, RDP, buka web, timer).
+- Menu konteks klik kanan, double-click untuk detail, dan shortcut keyboard.
+
+### Alarm & Notifikasi
+- Alarm **suara ("Mati")**, beep, keduanya, atau mode diam.
+- **Toast notification** saat host DOWN maupun kembali ONLINE.
+- Durasi alarm yang dapat diatur dan tombol **Stop Alarm**.
+- Notifikasi pemulihan (recovery) dapat dimatikan.
+
+### Rekap & Laporan
+- Rekap harian host yang sedang offline + riwayat host yang sudah pulih.
+- Pencarian dan filter berdasarkan **tanggal** dan **group/kategori**.
+- Detail host offline real-time pada panel samping.
+- Ekspor **PDF** (rapi, siap cetak) dan **CSV** (UTF-8 BOM untuk Excel).
+- Opsi membuka file hasil ekspor langsung setelah disimpan.
+
+### Akses Cepat
+- **Remote Desktop (RDP)**, buka folder jaringan (`\\\\IP`), dan buka web perangkat (`http://IP`).
+- Salin IP ke clipboard.
+- Impor daftar host dari CSV dan ekspor daftar host.
+
+### Dashboard & Widget
+- Jam digital, tanggal, dan kartu ringkasan jaringan (Total/UP/DOWN/CEK).
+- **Cuaca** (wttr.in) dengan animasi sesuai kondisi.
+- **Jadwal sholat** (API Aladhan) dengan metode hisab yang dapat dipilih.
+- Panel **Doa Harian** yang bisa ditulis sendiri.
+- **Foto / video** dan **teks berjalan (marquee)**.
+- **Tema terang & gelap** modern, skala font, tinggi baris, dan mode *always on top*.
+
+### Keamanan & Keandalan
+- Konfigurasi tersimpan otomatis dan ditulis secara **atomik** (tidak mudah corrupt).
+- Kompatibel dengan file `monitoring_canggih.json` versi lama.
+- Backup & restore konfigurasi, reset pengaturan default.
+- Logging aplikasi dengan rotasi di `~/monitoring_canggih.log`.
+- Thread monitoring terpisah dari UI sehingga antarmuka tetap responsif.
 
 ---
 
-## 🛠️ Persyaratan Sistem & Dependensi
+## 🚀 Cara Menjalankan
 
-Aplikasi ini menggunakan **Python 3.8+** pada sistem operasi Windows.
+### Persyaratan
+- Python **3.8+** (disarankan 3.10/3.11)
+- Tkinter (biasanya sudah termasuk di installer Windows python.org)
+- Opsional: `Pillow`, `opencv-python`, `reportlab`
 
-### Modul Python yang Dibutuhkan:
-- `Pillow` (Pengolahan gambar)
-- `opencv-python` (Pemutaran video)
-- `reportlab` (Pembuatan laporan ekspor PDF)
-- `pyinstaller` (Opsional, untuk kompilasi ke `.exe`)
-
----
-
-## 🚀 Cara Instalasi & Menjalankan
-
-### 1. Cloning Repository
+### Instalasi dependensi
 ```bash
-git clone [https://github.com/USERNAME_ANDA/monitoring-canggih.git](https://github.com/USERNAME_ANDA/monitoring-canggih.git)
-cd monitoring-canggih
+pip install -r requirements.txt
+```
 
-2. Instalasi Dependensi
-Jalankan perintah berikut di Command Prompt / Terminal:
-
-Bash
-pip install Pillow opencv-python reportlab pyinstaller
-3. Menjalankan Aplikasi
-Anda dapat menjalankan aplikasi secara langsung dengan mengetik:
-
-Bash
+### Menjalankan aplikasi
+```bash
 python monitoring_canggih.py
-Atau cukup klik 2x pada file run.bat.
+```
+Di Windows cukup klik dua kali **`run.bat`**.
 
-📦 Kompilasi ke File .exe (Standalone)
-Jika Anda ingin membuat aplikasi menjadi file executable tunggal tanpa membutuhkan instalasi Python di komputer lain:
+Opsi diagnostik:
+```bash
+python monitoring_canggih.py --version   # tampilkan versi
+python monitoring_canggih.py --check     # cek lokasi config/log & dependensi
+```
 
-Jalankan script build.bat.
+---
 
-Tunggu proses build PyInstaller selesai.
+## 📦 Build Menjadi EXE
 
-File MonitoringCanggih.exe akan terbentuk di folder utama.
+```bat
+build.bat
+```
 
-📁 Struktur Direktori
-Plaintext
-├── monitoring_canggih.py   # Code utama aplikasi (Single-file GUI & Engine)
-├── run.bat                 # Shortcut untuk menjalankan script Python
-├── build.bat               # Script otomatisasi kompilasi PyInstaller ke EXE
-├── README.md               # Dokumentasi proyek
-└── monitoring_canggih.json # File penyimpanan data & konfigurasi (Otomatis dibuat)
-👨‍💻 Penulis & Kontak
-Monitoring Canggih
-Developed by Entong Betawi
+Hasil: `MonitoringCanggih.exe` (standalone, tanpa perlu Python di komputer tujuan).
 
-WhatsApp / Kontak: 0898 33 78 733
+---
 
-Dukungan (Gopay / OVO): 0898 33 78 733
+## ⌨️ Pintasan Keyboard
 
-📄 Lisensi
-Proyek ini terlisensi di bawah MIT License. Silakan gunakan dan kembangkan sesuai kebutuhan Anda.
+| Tombol | Fungsi |
+|---|---|
+| `F5` | Periksa semua host sekarang |
+| `Ctrl + F` | Fokus ke pencarian |
+| `Ctrl + N` | Tambah host |
+| `Ctrl + E` | Edit host terpilih |
+| `Ctrl + R` | Buka rekap offline |
+| `Ctrl + S` | Simpan konfigurasi |
+| `Delete` | Hapus host terpilih |
+| `Spasi` | Centang / hapus centang host |
+| `Enter` | Buka detail host |
+| `Esc` | Bersihkan pencarian |
+| `F1` | Tentang aplikasi |
+
+---
+
+## 🧪 Testing
+
+Logika inti dan integrasi konfigurasi dapat diuji tanpa GUI:
+
+```bash
+python -m unittest test_monitor_core test_gui_logic test_gui_smoke -v
+```
+
+---
+
+## 📁 Struktur Proyek
+
+```text
+├── monitoring_canggih.py   # Launcher aplikasi
+├── monitor_core.py         # Logika monitoring, ping, API, ekspor (tanpa GUI)
+├── gui_app.py              # Antarmuka Tkinter modern
+├── test_monitor_core.py    # Unit test core
+├── test_gui_logic.py       # Test logika GUI dengan stub Tkinter
+├── test_gui_smoke.py       # Smoke test alur aplikasi headless
+├── requirements.txt        # Dependensi opsional
+├── run.bat                 # Menjalankan aplikasi di Windows
+├── build.bat               # Build EXE via PyInstaller
+└── README.md               # Dokumentasi
+```
+
+Data pengguna disimpan di `~/monitoring_canggih.json` (atau di samping EXE jika file tersebut sudah ada). Log aplikasi berada di `~/monitoring_canggih.log`.
+
+---
+
+## 👨‍💻 Penulis & Dukungan
+
+**Monitoring Canggih** — Developed by **Entong Betawi**
+
+WhatsApp / Gopay / OVO: **0898 33 78 733**
+
+📄 Lisensi MIT — silakan gunakan, modifikasi, dan kembangkan sesuai kebutuhan.
